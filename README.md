@@ -56,7 +56,7 @@ npm install -g @fetchproof/mcp
 }
 ```
 
-A hosted Streamable HTTP endpoint also exists at `https://api.fetchproof.com/mcp` (send the key as `Authorization: Bearer` or `x-api-key`). This package is the local stdio server: it maps tools from the published OpenAPI operations and calls the REST API directly.
+A hosted Streamable HTTP endpoint also exists at `https://api.fetchproof.com/mcp` (send the key as `Authorization: Bearer` or `x-api-key`). Add `?platforms=` to the hosted URL to load only the platforms you use, plus the account and job tools, which keeps the tool list small and saves context tokens: `https://api.fetchproof.com/mcp?platforms=tiktok,instagram` or `https://api.fetchproof.com/mcp?platforms=facebook,google`. Hosted tool results include `credits_charged` and `cache_hit`. This package is the local stdio server: it maps tools from the published OpenAPI operations and calls the REST API directly.
 
 ## Environment
 
@@ -71,7 +71,11 @@ A hosted Streamable HTTP endpoint also exists at `https://api.fetchproof.com/mcp
 Prepaid, one-time credit packs. 1 credit per call by default. Credits never expire. There is no subscription.
 
 - Freelance: $27 for 25,000 credits
+- Pro: $79 for 100,000 credits
+- Studio: $149 for 250,000 credits
 - Business: $297 for 500,000 credits
+
+New accounts get 100 free credits, no card required. See [fetchproof.com/pricing](https://fetchproof.com/pricing).
 
 Errors, blocked or timed-out requests, invalid requests and cache hits cost nothing. A not-found or empty result is charged only where that operation's published cost says so.
 
@@ -84,10 +88,36 @@ One tool per published operation. Priority surfaces include:
 - TikTok profiles, profile videos, individual videos, comments, transcripts, search
 - Instagram profiles, grid posts, reels, individual posts
 - Facebook pages, posts, and the Meta Ad Library
+- Google Ad Library (Ads Transparency Center)
 - YouTube channels, videos, comments, and transcripts
 - Official race results by bib (RunSignup, Athlinks/ChronoTrack, Race Roster)
 
 The tool list stays in sync with the published OpenAPI file in this repository. Held-back or unpublished routes are not tools.
+
+### Meta and Google Ad Library
+
+Programmatic access to the Meta Ad Library and the Google Ad Library (Ads Transparency Center) with just an API key: no Meta identity verification and no subscription.
+
+**Meta Ad Library (Facebook and Instagram ads)**
+
+- `GET /v1/facebook/adLibrary/search/ads`: search ads by keyword, with country, language, status, media type, ad type, sort and date-range filters
+- `GET /v1/facebook/adLibrary/search/companies`: find an advertiser's Ad Library page id by name
+- `GET /v1/facebook/adLibrary/company/ads`: one advertiser's ads by `pageId` or `companyName`, with the same filters
+
+**Google Ad Library (Ads Transparency Center)**
+
+- `GET /v1/google/adLibrary/advertisers/search`: find an advertiser id by name (`region` for non-US advertisers)
+- `GET /v1/google/company/ads`: an advertiser's ads by `domain` or `advertiser_id`, with first-shown and last-shown dates where Google publishes them
+
+All paths are on `https://api.fetchproof.com` and take the `x-api-key` header. Walkthroughs: [Facebook Ad Library API guide](https://fetchproof.com/guides/facebook-ad-library-api) and [Google Ads Transparency API guide](https://fetchproof.com/guides/google-ads-transparency-api).
+
+## Status
+
+Fetchproof checks its published endpoints every day. The latest results are on the [status page](https://fetchproof.com/status).
+
+## Agent skills
+
+Ready-made Agent Skills for Claude Code, Cursor and Codex: [fetchproof/skill](https://github.com/fetchproof/skill) and [fetchproof/social-research-skills](https://github.com/fetchproof/social-research-skills).
 
 ## Development
 
