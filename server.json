@@ -7,7 +7,7 @@
     "url": "https://github.com/slurpsyrup/fetchproof-mcp",
     "source": "github"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "websiteUrl": "https://fetchproof.com",
   "packages": [
     {
@@ -24,6 +24,20 @@
           "format": "string",
           "isSecret": true,
           "name": "FETCHPROOF_API_KEY"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.fetchproof.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Fetchproof API key as \"Bearer <key>\" (from https://app.fetchproof.com). OAuth 2.1 is also supported: clients can sign in through the Fetchproof authorization server.",
+          "isRequired": false,
+          "isSecret": true
         }
       ]
     }
